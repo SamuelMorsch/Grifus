@@ -2,6 +2,7 @@ import { app, shell, BrowserWindow } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
+import { registerScreenShare } from './screenShare'
 
 function isSafeExternalUrl(rawUrl: string): boolean {
   try {
@@ -53,6 +54,7 @@ function createWindow(): void {
 
 app.whenReady().then(() => {
   electronApp.setAppUserModelId('com.grifus.app')
+  registerScreenShare()
 
   app.on('browser-window-created', (_, window) => {
     optimizer.watchWindowShortcuts(window)

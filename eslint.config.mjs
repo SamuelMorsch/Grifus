@@ -31,5 +31,14 @@ export default [
       'react/prop-types': 'off'
     }
   },
+  {
+    files: ['scripts/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        console: 'readonly',
+        URL: 'readonly'
+      }
+    }
+  },
   eslintConfigPrettier
 ]
