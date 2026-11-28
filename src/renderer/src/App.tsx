@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Suspense, lazy, useState } from 'react'
 import ServerSidebar from './components/ServerSidebar/ServerSidebar'
 import ChannelSidebar from './components/ChannelSidebar/ChannelSidebar'
 import ChatArea from './components/ChatArea/ChatArea'
@@ -7,6 +7,9 @@ import CreateChannelModal from './components/CreateChannelModal/CreateChannelMod
 import ManageItemModal from './components/ManageItemModal/ManageItemModal'
 import { useChatStore } from './store/useChatStore'
 import type { ChannelType, ManagedItem } from './types/chat'
+
+// Protótipo de compartilhamento de tela: existe só em desenvolvimento.
+const SpikeLauncher = import.meta.env.DEV ? lazy(() => import('./spike/SpikeLauncher')) : null
 
 function App() {
   const createServer = useChatStore((state) => state.createServer)
@@ -78,6 +81,12 @@ function App() {
           onClose={() => setManagedItem(null)}
           onConfirm={handleConfirmManage}
         />
+      )}
+
+      {SpikeLauncher && (
+        <Suspense fallback={null}>
+          <SpikeLauncher />
+        </Suspense>
       )}
     </>
   )
