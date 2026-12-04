@@ -1,23 +1,27 @@
 .chat-area {
-  flex: 1;
-  height: 100vh;
-  background-color: #313338;
-  color: #f2f3f5;
   display: flex;
+  min-width: 0;
+  flex: 1;
   flex-direction: column;
-  min-height: 0;
+  background-color: var(--color-bg-main);
 }
 
 .chat-header {
-  height: 48px;
-  padding: 0 16px;
   display: flex;
+  height: var(--header-height);
+  flex-shrink: 0;
   align-items: center;
-  border-bottom: 1px solid #3f4147;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-faint);
 }
 
 .chat-header h2 {
-  font-size: 16px;
-  font-weight: 600;
-  margin: 0;
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

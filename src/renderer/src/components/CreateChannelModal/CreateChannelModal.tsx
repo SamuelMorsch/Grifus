@@ -1,6 +1,7 @@
-import './CreateChannelModal.css'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import { Hash, Volume2 } from 'lucide-react'
+import Modal from '../Modal/Modal'
 import type { ChannelType } from '../../types/chat'
 
 interface CreateChannelModalProps {
@@ -13,6 +14,7 @@ function CreateChannelModal({ type, onClose, onCreate }: CreateChannelModalProps
   const [name, setName] = useState('')
 
   const isTextChannel = type === 'text'
+  const TypeIcon = isTextChannel ? Hash : Volume2
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -23,27 +25,29 @@ function CreateChannelModal({ type, onClose, onCreate }: CreateChannelModalProps
   }
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="create-channel-modal" onClick={(event) => event.stopPropagation()}>
-        <button className="modal-close" onClick={onClose} type="button">
-          ×
-        </button>
+    <Modal
+      title="Criar canal"
+      description="Crie um novo canal para organizar as conversas do servidor."
+      onClose={onClose}
+    >
+      <form onSubmit={handleSubmit}>
+        <div className="field">
+          <span className="field-label">Tipo de canal</span>
 
-        <h2>Criar canal</h2>
-
-        <p>Crie um novo canal para organizar as conversas do servidor.</p>
-
-        <form onSubmit={handleSubmit}>
-          <label htmlFor="channel-name">TIPO DE CANAL</label>
-
-          <div className="channel-type-display">
-            {isTextChannel ? '# Canal de texto' : '🔊 Canal de voz'}
+          <div className="field-static">
+            <TypeIcon size={16} aria-hidden="true" />
+            {isTextChannel ? 'Canal de texto' : 'Canal de voz'}
           </div>
+        </div>
 
-          <label htmlFor="channel-name">NOME DO CANAL</label>
+        <div className="field">
+          <label className="field-label" htmlFor="channel-name">
+            Nome do canal
+          </label>
 
           <input
             id="channel-name"
+            className="field-input"
             type="text"
             placeholder={isTextChannel ? 'novo-canal' : 'nova-sala'}
             value={name}
@@ -51,19 +55,19 @@ function CreateChannelModal({ type, onClose, onCreate }: CreateChannelModalProps
             maxLength={50}
             autoFocus
           />
+        </div>
 
-          <div className="modal-actions">
-            <button type="button" className="cancel-button" onClick={onClose}>
-              Cancelar
-            </button>
+        <div className="modal-actions">
+          <button type="button" className="btn btn-secondary" onClick={onClose}>
+            Cancelar
+          </button>
 
-            <button type="submit" className="create-button" disabled={!name.trim()}>
-              Criar canal
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+          <button type="submit" className="btn btn-primary" disabled={!name.trim()}>
+            Criar canal
+          </button>
+        </div>
+      </form>
+    </Modal>
   )
 }
 

@@ -1,3 +1,5 @@
+import '@fontsource-variable/inter'
+
 import './assets/main.css'
 
 import { StrictMode } from 'react'

@@ -20,6 +20,7 @@ function createWindow(): void {
     minWidth: 940,
     minHeight: 600,
     show: false,
+    backgroundColor: '#19202a',
     autoHideMenuBar: true,
     icon,
     webPreferences: {

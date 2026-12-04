@@ -5,6 +5,10 @@ import { useChatStore } from '../../store/useChatStore'
 
 function MessageInput() {
   const sendMessage = useChatStore((state) => state.sendMessage)
+  const channelName = useChatStore(
+    (state) =>
+      state.channels.find((channel) => channel.id === state.selectedTextChannelId)?.name ?? ''
+  )
   const [content, setContent] = useState('')
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -28,12 +32,14 @@ function MessageInput() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="message-form" onSubmit={handleSubmit}>
       <textarea
+        className="message-textarea"
         value={content}
         onChange={handleChange}
         onKeyDown={handleKeyDown}
-        placeholder="Digite sua mensagem..."
+        placeholder={`Conversar em #${channelName}`}
+        aria-label={`Mensagem para #${channelName}`}
         rows={1}
       />
     </form>

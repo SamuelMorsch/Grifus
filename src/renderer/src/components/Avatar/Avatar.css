@@ -1,0 +1,33 @@
+.avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--color-on-avatar);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.avatar[data-color='0'] {
+  background-color: var(--avatar-1);
+}
+
+.avatar[data-color='1'] {
+  background-color: var(--avatar-2);
+}
+
+.avatar[data-color='2'] {
+  background-color: var(--avatar-3);
+}
+
+.avatar[data-color='3'] {
+  background-color: var(--avatar-4);
+}
+
+.avatar[data-color='4'] {
+  background-color: var(--avatar-5);
+}
+
+.avatar[data-color='5'] {
+  background-color: var(--avatar-6);
+}

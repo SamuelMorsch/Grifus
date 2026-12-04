@@ -1,4 +1,5 @@
 import './ChatArea.css'
+import { Hash } from 'lucide-react'
 import MessagesArea from '../MessagesArea/MessagesArea'
 import MessageInput from '../MessageInput/MessageInput'
 import { useChatStore } from '../../store/useChatStore'
@@ -12,7 +13,8 @@ function ChatArea() {
   return (
     <main className="chat-area">
       <header className="chat-header">
-        <h2># {channelName}</h2>
+        <Hash size={20} aria-hidden="true" />
+        <h2>{channelName}</h2>
       </header>
 
       <MessagesArea />
