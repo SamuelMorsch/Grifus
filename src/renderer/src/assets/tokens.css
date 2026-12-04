@@ -1,0 +1,72 @@
+/* Design tokens do Grifus: todas as cores, tamanhos e espaçamentos moram aqui. */
+:root {
+  /* Superfícies, do mais escuro ao mais claro */
+  --color-bg-rail: #0d1117;
+  --color-bg-sidebar: #131920;
+  --color-bg-main: #19202a;
+  --color-bg-elevated: #222b37;
+  --color-bg-input: #0f141b;
+  --color-bg-hover: #263140;
+  --color-bg-active: #2d3a4b;
+  --color-border: #2a3543;
+
+  /* Texto */
+  --color-text: #e8eef5;
+  --color-text-muted: #9ba8b7;
+  --color-text-faint: #7b8999;
+
+  /* Cor de destaque (turquesa) */
+  --color-accent: #2dd4bf;
+  --color-accent-hover: #5eead4;
+  --color-accent-soft: rgb(45 212 191 / 0.16);
+  --color-on-accent: #04221e;
+
+  /* Perigo */
+  --color-danger: #f0524f;
+  --color-danger-text: #ff7b78;
+  --color-danger-solid: #c93532;
+  --color-danger-soft: rgb(240 82 79 / 0.16);
+
+  /* Status de presença */
+  --color-status-online: #3fb950;
+  --color-status-away: #d9a441;
+  --color-status-dnd: #f0524f;
+  --color-status-offline: #7b8999;
+
+  /* Cores dos avatares */
+  --avatar-1: #7db4ff;
+  --avatar-2: #c3a2f7;
+  --avatar-3: #f5a9c4;
+  --avatar-4: #f2c26b;
+  --avatar-5: #7fdba8;
+  --avatar-6: #f2977a;
+  --color-on-avatar: #0d1117;
+
+  /* Tipografia */
+  --font-sans: 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+
+  /* Espaçamento (escala de 4 px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Formas e efeitos */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-menu: 0 8px 24px rgb(0 0 0 / 0.45);
+  --transition-fast: 120ms ease;
+
+  /* Layout */
+  --rail-width: 72px;
+  --sidebar-width: 248px;
+  --header-height: 52px;
+}

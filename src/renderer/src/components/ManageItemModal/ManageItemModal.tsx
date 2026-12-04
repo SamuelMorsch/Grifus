@@ -1,6 +1,6 @@
-import './ManageItemModal.css'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import Modal from '../Modal/Modal'
 import type { ManagedItem } from '../../types/chat'
 
 interface ManageItemModalProps {
@@ -23,57 +23,56 @@ function ManageItemModal({ item, onClose, onConfirm }: ManageItemModalProps) {
     onConfirm(isRenaming ? name.trim() : null)
   }
 
-  return (
-    <div className="manage-item-overlay" onClick={onClose}>
-      <div className="manage-item-modal" onClick={(event) => event.stopPropagation()}>
-        <button className="manage-item-close" onClick={onClose} type="button">
-          ×
-        </button>
-
-        <h2>{isRenaming ? `Renomear ${targetLabel}` : `Excluir ${targetLabel}`}</h2>
-
-        {isRenaming ? (
-          <form onSubmit={handleSubmit}>
-            <label htmlFor="manage-item-name">NOVO NOME</label>
+  if (isRenaming) {
+    return (
+      <Modal title={`Renomear ${targetLabel}`} onClose={onClose}>
+        <form onSubmit={handleSubmit}>
+          <div className="field">
+            <label className="field-label" htmlFor="manage-item-name">
+              Novo nome
+            </label>
 
             <input
               id="manage-item-name"
+              className="field-input"
               value={name}
               onChange={(event) => setName(event.target.value)}
               maxLength={50}
               autoFocus
             />
+          </div>
 
-            <div className="manage-item-actions">
-              <button type="button" className="manage-cancel-button" onClick={onClose}>
-                Cancelar
-              </button>
+          <div className="modal-actions">
+            <button type="button" className="btn btn-secondary" onClick={onClose}>
+              Cancelar
+            </button>
 
-              <button type="submit" className="manage-confirm-button" disabled={!name.trim()}>
-                Salvar
-              </button>
-            </div>
-          </form>
-        ) : (
-          <>
-            <p>
-              Tem certeza de que deseja excluir <strong>{item.name}</strong>? Essa ação não poderá
-              ser desfeita.
-            </p>
+            <button type="submit" className="btn btn-primary" disabled={!name.trim()}>
+              Salvar
+            </button>
+          </div>
+        </form>
+      </Modal>
+    )
+  }
 
-            <div className="manage-item-actions">
-              <button type="button" className="manage-cancel-button" onClick={onClose}>
-                Cancelar
-              </button>
+  return (
+    <Modal
+      title={`Excluir ${targetLabel}`}
+      description={`Tem certeza de que deseja excluir "${item.name}"? Essa ação não poderá ser desfeita.`}
+      onClose={onClose}
+    >
+      <div className="modal-actions">
+        {/* Em ações destrutivas, o foco começa em Cancelar para evitar exclusões sem querer. */}
+        <button type="button" className="btn btn-secondary" onClick={onClose} autoFocus>
+          Cancelar
+        </button>
 
-              <button type="button" className="manage-confirm-button delete" onClick={handleSubmit}>
-                Excluir
-              </button>
-            </div>
-          </>
-        )}
+        <button type="button" className="btn btn-danger" onClick={handleSubmit}>
+          Excluir
+        </button>
       </div>
-    </div>
+    </Modal>
   )
 }
 

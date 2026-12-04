@@ -1,36 +1,75 @@
 .messages-area {
-  flex: 1;
-  overflow-y: auto;
-  background-color: #313338;
-  margin: 15px;
+  display: flex;
   min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--space-4) 0;
+  overflow-y: auto;
 }
 
-.mensagem-chat {
-  margin-bottom: 15px;
+.message {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
   user-select: text;
 }
 
-.mensagem-cabecalho {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
+.message:hover {
+  background-color: rgb(255 255 255 / 0.03);
 }
 
-.mensagem-chat strong {
+.message-body {
+  min-width: 0;
+}
+
+.message-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.message-header strong {
   font-weight: 700;
 }
 
-.mensagem-cabecalho time {
-  font-size: 12px;
-  color: #949ba4;
+.message-header time {
+  color: var(--color-text-faint);
+  font-size: var(--text-xs);
 }
 
-.mensagem-chat p {
-  background-color: #3e4046;
-  padding: 8px;
-  border-radius: 5px;
-  margin-top: 5px;
-  white-space: pre-wrap;
+.message-text {
+  margin-top: 2px;
+  line-height: 1.5;
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.messages-empty {
+  display: flex;
+  margin: auto;
+  max-width: 360px;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-4);
+  color: var(--color-text-muted);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.messages-empty h3 {
+  color: var(--color-text);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.messages-empty-icon {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  margin-bottom: var(--space-2);
+  border-radius: 50%;
+  background-color: var(--color-bg-elevated);
+  color: var(--color-accent);
 }

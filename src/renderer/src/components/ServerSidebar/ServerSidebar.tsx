@@ -1,7 +1,9 @@
 import './ServerSidebar.css'
-import { useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
+import { Plus } from 'lucide-react'
 import { useChatStore } from '../../store/useChatStore'
+import { useDismiss } from '../../hooks/useDismiss'
 import type { ManagedItem, Server } from '../../types/chat'
 
 interface ServerSidebarProps {
@@ -21,6 +23,11 @@ function ServerSidebar({ onCreateServer, onManage }: ServerSidebarProps) {
   const selectServer = useChatStore((state) => state.selectServer)
 
   const [contextMenu, setContextMenu] = useState<ContextMenuState | null>(null)
+  const menuRef = useRef<HTMLDivElement>(null)
+
+  const closeMenu = useCallback(() => setContextMenu(null), [])
+
+  useDismiss(contextMenu !== null, closeMenu, menuRef)
 
   function openContextMenu(event: MouseEvent<HTMLButtonElement>, server: Server) {
     event.preventDefault()
@@ -40,56 +47,76 @@ function ServerSidebar({ onCreateServer, onManage }: ServerSidebarProps) {
   const menuServer = servers.find((server) => server.id === contextMenu?.serverId)
 
   return (
-    <aside className="server-sidebar">
-      <div className="server-logo">G</div>
+    <nav className="server-sidebar" aria-label="Servidores">
+      <div className="server-logo" aria-hidden="true">
+        Grifus
+      </div>
 
-      {servers.map((server) => (
-        <button
-          key={server.id}
-          className={selectedServerId === server.id ? 'server-button selected' : 'server-button'}
-          onClick={() => {
-            selectServer(server.id)
-            setContextMenu(null)
-          }}
-          onContextMenu={(event) => openContextMenu(event, server)}
-          title={server.name}
-        >
-          <span
-            className={selectedServerId === server.id ? 'button-barra selected' : 'button-barra'}
-          />
+      <div className="server-divider" aria-hidden="true" />
 
-          {server.imageUrl ? (
-            <img className="server-image" src={server.imageUrl} alt={server.name} />
-          ) : (
-            server.name[0]
-          )}
-        </button>
-      ))}
+      {servers.map((server) => {
+        const isSelected = selectedServerId === server.id
+
+        return (
+          <button
+            key={server.id}
+            className={isSelected ? 'server-button selected' : 'server-button'}
+            onClick={() => {
+              selectServer(server.id)
+              setContextMenu(null)
+            }}
+            onContextMenu={(event) => openContextMenu(event, server)}
+            title={server.name}
+            aria-label={server.name}
+            aria-current={isSelected ? 'true' : undefined}
+          >
+            <span className="server-indicator" aria-hidden="true" />
+
+            {server.imageUrl ? (
+              <img className="server-image" src={server.imageUrl} alt="" />
+            ) : (
+              <span className="server-initial">{server.name[0]}</span>
+            )}
+          </button>
+        )
+      })}
 
       <button
         className="server-button add-server-button"
         onClick={onCreateServer}
         title="Criar servidor"
+        aria-label="Criar servidor"
       >
-        +
+        <Plus size={22} aria-hidden="true" />
       </button>
 
       {contextMenu && menuServer && (
         <div
-          className="server-context-menu"
+          ref={menuRef}
+          className="menu server-menu"
+          role="menu"
           style={{ left: contextMenu.x, top: contextMenu.y }}
-          onMouseLeave={() => setContextMenu(null)}
         >
-          <button onClick={() => manage('rename', menuServer)}>Renomear servidor</button>
+          <button
+            className="menu-item"
+            role="menuitem"
+            onClick={() => manage('rename', menuServer)}
+          >
+            Renomear servidor
+          </button>
 
           {servers.length > 1 && (
-            <button className="context-delete" onClick={() => manage('delete', menuServer)}>
+            <button
+              className="menu-item menu-item-danger"
+              role="menuitem"
+              onClick={() => manage('delete', menuServer)}
+            >
               Excluir servidor
             </button>
           )}
         </div>
       )}
-    </aside>
+    </nav>
   )
 }
 

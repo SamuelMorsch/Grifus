@@ -1,6 +1,6 @@
-import './CreateServerModal.css'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import Modal from '../Modal/Modal'
 
 interface CreateServerModalProps {
   onClose: () => void
@@ -19,21 +19,20 @@ function CreateServerModal({ onClose, onCreate }: CreateServerModalProps) {
   }
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="create-server-modal" onClick={(event) => event.stopPropagation()}>
-        <button className="modal-close" onClick={onClose} type="button">
-          ×
-        </button>
-
-        <h2>Crie seu servidor</h2>
-
-        <p>Dê um nome para seu novo espaço e comece a reunir sua comunidade.</p>
-
-        <form onSubmit={handleSubmit}>
-          <label htmlFor="server-name">NOME DO SERVIDOR</label>
+    <Modal
+      title="Crie seu servidor"
+      description="Dê um nome para seu novo espaço e comece a reunir sua comunidade."
+      onClose={onClose}
+    >
+      <form onSubmit={handleSubmit}>
+        <div className="field">
+          <label className="field-label" htmlFor="server-name">
+            Nome do servidor
+          </label>
 
           <input
             id="server-name"
+            className="field-input"
             type="text"
             placeholder="Meu servidor"
             value={name}
@@ -41,19 +40,19 @@ function CreateServerModal({ onClose, onCreate }: CreateServerModalProps) {
             autoFocus
             maxLength={50}
           />
+        </div>
 
-          <div className="modal-actions">
-            <button type="button" className="cancel-button" onClick={onClose}>
-              Cancelar
-            </button>
+        <div className="modal-actions">
+          <button type="button" className="btn btn-secondary" onClick={onClose}>
+            Cancelar
+          </button>
 
-            <button type="submit" className="create-button" disabled={!name.trim()}>
-              Criar servidor
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+          <button type="submit" className="btn btn-primary" disabled={!name.trim()}>
+            Criar servidor
+          </button>
+        </div>
+      </form>
+    </Modal>
   )
 }
 
