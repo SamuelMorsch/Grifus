@@ -22,6 +22,12 @@ function createWindow(): void {
     show: false,
     backgroundColor: '#19202a',
     autoHideMenuBar: true,
+    titleBarStyle: 'hidden',
+    titleBarOverlay: {
+      color: '#0d1117',
+      symbolColor: '#9ba8b7',
+      height: 32
+    },
     icon,
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),

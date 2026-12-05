@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import * as chat from './chatState'
-import type { ChannelType, ChatState } from '../types/chat'
+import type { ChannelType, ChatState, UserStatus } from '../types/chat'
 
 interface ChatActions {
   selectServer: (serverId: string) => void
@@ -16,6 +16,10 @@ interface ChatActions {
   deleteChannel: (channelId: string) => void
 
   sendMessage: (content: string) => void
+
+  setUserStatus: (userId: string, status: UserStatus) => void
+  toggleMic: () => void
+  toggleDeafen: () => void
 }
 
 export type ChatStore = ChatState & ChatActions
@@ -36,5 +40,9 @@ export const useChatStore = create<ChatStore>()((set) => ({
   renameChannel: (channelId, name) => set((state) => chat.renameChannel(state, channelId, name)),
   deleteChannel: (channelId) => set((state) => chat.deleteChannel(state, channelId)),
 
-  sendMessage: (content) => set((state) => chat.sendMessage(state, content))
+  sendMessage: (content) => set((state) => chat.sendMessage(state, content)),
+
+  setUserStatus: (userId, status) => set((state) => chat.setUserStatus(state, userId, status)),
+  toggleMic: () => set((state) => chat.toggleMic(state)),
+  toggleDeafen: () => set((state) => chat.toggleDeafen(state))
 }))

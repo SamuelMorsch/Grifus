@@ -5,6 +5,8 @@ chat em tempo real e compartilhamento de tela em alta qualidade.
 
 > Projeto em desenvolvimento. Nome provisório.
 
+![Imagem ilustrativa, não é a versão final do app](image.png)
+
 ## Tecnologias
 
 Electron, React, Vite (electron-vite), JavaScript.

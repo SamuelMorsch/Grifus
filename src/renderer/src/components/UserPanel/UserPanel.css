@@ -1,0 +1,93 @@
+.user-panel {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-bg-rail);
+  /* A bolinha de status "recorta" com a cor deste painel */
+  --status-ring: var(--color-bg-rail);
+}
+
+.user-panel-profile {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  text-align: left;
+  transition: background-color var(--transition-fast);
+}
+
+.user-panel-profile:hover {
+  background-color: var(--color-bg-hover);
+}
+
+.user-panel-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.user-panel-name {
+  overflow: hidden;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-panel-status {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.user-panel-actions {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.user-status-menu {
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  left: var(--space-2);
+  min-width: 200px;
+}
+
+.user-status-menu .menu-item {
+  gap: var(--space-3);
+}
+
+.user-status-menu .menu-item[aria-checked='true'] {
+  background-color: var(--color-bg-active);
+  font-weight: 600;
+}
+
+.status-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.status-swatch[data-status='online'] {
+  background-color: var(--color-status-online);
+}
+
+.status-swatch[data-status='away'] {
+  background-color: var(--color-status-away);
+}
+
+.status-swatch[data-status='dnd'] {
+  background-color: var(--color-status-dnd);
+}
+
+.status-swatch[data-status='offline'] {
+  background-color: var(--color-status-offline);
+}

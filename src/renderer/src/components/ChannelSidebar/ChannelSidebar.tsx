@@ -4,6 +4,7 @@ import { Ellipsis, Hash, Plus, Volume2 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useChatStore } from '../../store/useChatStore'
 import { useDismiss } from '../../hooks/useDismiss'
+import UserPanel from '../UserPanel/UserPanel'
 import type { Channel, ChannelType, ManagedItem } from '../../types/chat'
 
 interface ChannelRowProps {
@@ -205,6 +206,7 @@ function ChannelSidebar({ onCreateChannel, onManage }: ChannelSidebarProps) {
           ))}
         </section>
       </div>
+      <UserPanel />
     </aside>
   )
 }

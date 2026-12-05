@@ -25,3 +25,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+.chat-header-button {
+  margin-left: auto;
+}

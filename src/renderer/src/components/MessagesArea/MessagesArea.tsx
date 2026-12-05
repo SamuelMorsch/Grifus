@@ -2,6 +2,7 @@ import './MessagesArea.css'
 import { useEffect, useMemo, useRef } from 'react'
 import { Hash } from 'lucide-react'
 import Avatar from '../Avatar/Avatar'
+import { groupMessages } from '../../lib/messageGroups'
 import { useChatStore } from '../../store/useChatStore'
 
 function formatTime(isoDate: string): string {
@@ -23,6 +24,8 @@ function MessagesArea() {
     () => allMessages.filter((message) => message.channelId === channelId),
     [allMessages, channelId]
   )
+
+  const items = useMemo(() => groupMessages(messages), [messages])
 
   const authorNames = useMemo(
     () => new Map(users.map((user): [string, string] => [user.id, user.name])),
@@ -46,11 +49,26 @@ function MessagesArea() {
         </div>
       )}
 
-      {messages.map((message) => {
+      {items.map(({ message, showHeader }) => {
         const authorName = authorNames.get(message.authorId) ?? 'Usuário desconhecido'
 
+        // Mensagens seguidas do mesmo autor: sem avatar e nome, com o horário ao passar o mouse.
+        if (!showHeader) {
+          return (
+            <article className="message is-continuation" key={message.id}>
+              <div className="message-gutter">
+                <time dateTime={message.createdAt}>{formatTime(message.createdAt)}</time>
+              </div>
+
+              <div className="message-body">
+                <p className="message-text">{message.content}</p>
+              </div>
+            </article>
+          )
+        }
+
         return (
-          <article className="message" key={message.id}>
+          <article className="message has-header" key={message.id}>
             <Avatar name={authorName} />
 
             <div className="message-body">
