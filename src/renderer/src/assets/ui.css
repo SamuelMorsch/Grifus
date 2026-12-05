@@ -133,3 +133,37 @@
 .menu-item-danger:hover {
   background-color: var(--color-danger-soft);
 }
+
+.icon-button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  place-items: center;
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--color-text-muted);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.icon-button:hover:not(:disabled) {
+  background-color: var(--color-bg-hover);
+  color: var(--color-text);
+}
+
+.icon-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.icon-button.active,
+.icon-button.active:hover:not(:disabled) {
+  color: var(--color-danger-text);
+}
+
+.icon-button[aria-pressed='true']:not(.active) {
+  color: var(--color-accent);
+}

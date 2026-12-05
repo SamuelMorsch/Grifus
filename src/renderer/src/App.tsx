@@ -1,7 +1,10 @@
+import './App.css'
 import { Suspense, lazy, useState } from 'react'
 import ServerSidebar from './components/ServerSidebar/ServerSidebar'
 import ChannelSidebar from './components/ChannelSidebar/ChannelSidebar'
 import ChatArea from './components/ChatArea/ChatArea'
+import MemberList from './components/MemberList/MemberList'
+import TitleBar from './components/TitleBar/TitleBar'
 import CreateServerModal from './components/CreateServerModal/CreateServerModal'
 import CreateChannelModal from './components/CreateChannelModal/CreateChannelModal'
 import ManageItemModal from './components/ManageItemModal/ManageItemModal'
@@ -19,10 +22,11 @@ function App() {
   const renameChannel = useChatStore((state) => state.renameChannel)
   const deleteChannel = useChatStore((state) => state.deleteChannel)
 
-  // Estado só da interface: quais modais estão abertos.
+  // Estado só da interface: modais abertos e visibilidade da lista de membros.
   const [isCreateServerOpen, setIsCreateServerOpen] = useState(false)
   const [createChannelType, setCreateChannelType] = useState<ChannelType | null>(null)
   const [managedItem, setManagedItem] = useState<ManagedItem | null>(null)
+  const [isMembersOpen, setIsMembersOpen] = useState(true)
 
   function handleCreateServer(name: string) {
     createServer(name)
@@ -53,12 +57,24 @@ function App() {
   }
 
   return (
-    <>
-      <ServerSidebar onCreateServer={() => setIsCreateServerOpen(true)} onManage={setManagedItem} />
+    <div className="app">
+      <TitleBar />
 
-      <ChannelSidebar onCreateChannel={setCreateChannelType} onManage={setManagedItem} />
+      <div className="app-body">
+        <ServerSidebar
+          onCreateServer={() => setIsCreateServerOpen(true)}
+          onManage={setManagedItem}
+        />
 
-      <ChatArea />
+        <ChannelSidebar onCreateChannel={setCreateChannelType} onManage={setManagedItem} />
+
+        <ChatArea
+          isMembersOpen={isMembersOpen}
+          onToggleMembers={() => setIsMembersOpen((open) => !open)}
+        />
+
+        {isMembersOpen && <MemberList />}
+      </div>
 
       {isCreateServerOpen && (
         <CreateServerModal
@@ -88,7 +104,7 @@ function App() {
           <SpikeLauncher />
         </Suspense>
       )}
-    </>
+    </div>
   )
 }
 

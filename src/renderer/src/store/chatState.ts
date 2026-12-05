@@ -1,8 +1,4 @@
-// Estado do chat e as regras de negócio, como funções puras.
-// Cada função recebe o estado atual e devolve o próximo estado.
-// Se nada mudar, devolve o mesmo objeto de estado que recebeu.
-
-import type { Channel, ChannelType, ChatState, Message, Server } from '../types/chat'
+import type { Channel, ChannelType, ChatState, Message, Server, UserStatus } from '../types/chat'
 
 const newId = (): string => crypto.randomUUID()
 
@@ -10,13 +6,29 @@ export function createInitialState(): ChatState {
   return {
     currentUserId: 'user-samuel',
     users: [
-      { id: 'user-samuel', name: 'Samuel' },
-      { id: 'user-joao', name: 'João' }
+      { id: 'user-samuel', name: 'Samuel', status: 'online' },
+      { id: 'user-joao', name: 'João', status: 'away' },
+      { id: 'user-maria', name: 'Maria', status: 'dnd' },
+      { id: 'user-pedro', name: 'Pedro', status: 'offline' },
+      { id: 'user-ana', name: 'Ana', status: 'online' }
     ],
     servers: [
       { id: 'server-geral', name: 'Geral', imageUrl: null },
       { id: 'server-games', name: 'Games', imageUrl: null },
       { id: 'server-programacao', name: 'Programação', imageUrl: null }
+    ],
+    memberships: [
+      { serverId: 'server-geral', userId: 'user-samuel' },
+      { serverId: 'server-geral', userId: 'user-joao' },
+      { serverId: 'server-geral', userId: 'user-maria' },
+      { serverId: 'server-geral', userId: 'user-pedro' },
+      { serverId: 'server-geral', userId: 'user-ana' },
+      { serverId: 'server-games', userId: 'user-samuel' },
+      { serverId: 'server-games', userId: 'user-joao' },
+      { serverId: 'server-games', userId: 'user-pedro' },
+      { serverId: 'server-programacao', userId: 'user-samuel' },
+      { serverId: 'server-programacao', userId: 'user-ana' },
+      { serverId: 'server-programacao', userId: 'user-maria' }
     ],
     channels: [
       { id: 'channel-geral-geral', serverId: 'server-geral', name: 'geral', type: 'text' },
@@ -50,7 +62,9 @@ export function createInitialState(): ChatState {
     ],
     selectedServerId: 'server-geral',
     selectedTextChannelId: 'channel-geral-geral',
-    selectedVoiceChannelId: 'channel-geral-voz'
+    selectedVoiceChannelId: 'channel-geral-voz',
+    isMicMuted: false,
+    isDeafened: false
   }
 }
 
@@ -111,6 +125,8 @@ export function createServer(state: ChatState, name: string): ChatState {
   return {
     ...state,
     servers: [...state.servers, server],
+    // Quem cria o servidor já entra nele como membro.
+    memberships: [...state.memberships, { serverId: server.id, userId: state.currentUserId }],
     channels,
     ...selectionForServer(channels, server.id)
   }
@@ -140,8 +156,9 @@ export function deleteServer(state: ChatState, serverId: string): ChatState {
   )
   const channels = state.channels.filter((channel) => channel.serverId !== serverId)
   const messages = state.messages.filter((message) => !removedChannelIds.has(message.channelId))
+  const memberships = state.memberships.filter((membership) => membership.serverId !== serverId)
 
-  const next = { ...state, servers, channels, messages }
+  const next = { ...state, servers, memberships, channels, messages }
 
   if (state.selectedServerId !== serverId) return next
 
@@ -231,4 +248,35 @@ export function sendMessage(state: ChatState, content: string): ChatState {
   }
 
   return { ...state, messages: [...state.messages, message] }
+}
+
+const USER_STATUSES: UserStatus[] = ['online', 'away', 'dnd', 'offline']
+
+export function setUserStatus(state: ChatState, userId: string, status: UserStatus): ChatState {
+  if (!USER_STATUSES.includes(status)) return state
+
+  const user = state.users.find((item) => item.id === userId)
+
+  if (!user || user.status === status) return state
+
+  return {
+    ...state,
+    users: state.users.map((item) => (item.id === userId ? { ...item, status } : item))
+  }
+}
+
+// Quem está com o áudio desativado também fica sem microfone.
+export function isMicEffectivelyMuted(state: ChatState): boolean {
+  return state.isMicMuted || state.isDeafened
+}
+
+export function toggleMic(state: ChatState): ChatState {
+  // Ao tentar ligar o microfone com o áudio desativado, os dois voltam a funcionar.
+  if (state.isDeafened) return { ...state, isDeafened: false, isMicMuted: false }
+
+  return { ...state, isMicMuted: !state.isMicMuted }
+}
+
+export function toggleDeafen(state: ChatState): ChatState {
+  return { ...state, isDeafened: !state.isDeafened }
 }

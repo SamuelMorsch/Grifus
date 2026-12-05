@@ -31,3 +31,34 @@
 .avatar[data-color='5'] {
   background-color: var(--avatar-6);
 }
+
+.avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* A borda tem a cor do fundo onde o avatar está, para a bolinha parecer "recortada" */
+.status-dot {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  box-sizing: border-box;
+  border: 3px solid var(--status-ring, var(--color-bg-sidebar));
+  border-radius: 50%;
+}
+
+.status-dot[data-status='online'] {
+  background-color: var(--color-status-online);
+}
+
+.status-dot[data-status='away'] {
+  background-color: var(--color-status-away);
+}
+
+.status-dot[data-status='dnd'] {
+  background-color: var(--color-status-dnd);
+}
+
+.status-dot[data-status='offline'] {
+  background-color: var(--color-status-offline);
+}
