@@ -4,6 +4,10 @@
   "description": "Aplicativo desktop de comunicação com servidores, canais, chat e compartilhamento de tela",
   "main": "./out/main/index.js",
   "author": "Samuel Morsch",
+  "workspaces": [
+    "server",
+    "shared"
+  ],
   "scripts": {
     "format": "prettier --write .",
     "start": "electron-vite preview",
@@ -15,9 +19,12 @@
     "lint": "eslint --cache .",
     "typecheck:node": "tsc --noEmit -p tsconfig.node.json --composite false",
     "typecheck:web": "tsc --noEmit -p tsconfig.web.json --composite false",
-    "typecheck": "npm run typecheck:node && npm run typecheck:web",
     "spike:token": "node scripts/dev-token-server.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck:server": "npm run typecheck -w server",
+    "typecheck": "npm run typecheck:node && npm run typecheck:web && npm run typecheck:server",
+    "server:dev": "npm run dev -w server",
+    "db:migrate": "npm run db:migrate -w server"
   },
   "dependencies": {
     "@electron-toolkit/preload": "^3.0.2",

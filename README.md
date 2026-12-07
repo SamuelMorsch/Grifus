@@ -11,6 +11,17 @@ chat em tempo real e compartilhamento de tela em alta qualidade.
 
 Electron, React, Vite (electron-vite), JavaScript.
 
+## Backend (desenvolvimento)
+
+Requer PostgreSQL instalado e um banco `grifus` (veja `docs/decisions/0002-backend-e-autenticacao.md`).
+
+```bash
+Copy-Item server/.env.example server/.env   # depois ajuste REGISTRATION_CODE
+npm install
+npm run db:migrate
+npm run server:dev
+```
+
 ## Como rodar
 
 ```bash
