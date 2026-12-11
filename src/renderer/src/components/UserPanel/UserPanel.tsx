@@ -1,9 +1,10 @@
 import './UserPanel.css'
 import { useCallback, useRef, useState } from 'react'
-import { Headphones, HeadphoneOff, Mic, MicOff, Settings } from 'lucide-react'
+import { Headphones, HeadphoneOff, LogOut, Mic, MicOff, Settings } from 'lucide-react'
 import Avatar from '../Avatar/Avatar'
 import { STATUS_LABELS, STATUS_ORDER } from '../../lib/members'
 import { useDismiss } from '../../hooks/useDismiss'
+import { useAuthStore } from '../../store/useAuthStore'
 import { useChatStore } from '../../store/useChatStore'
 
 function UserPanel() {
@@ -14,6 +15,8 @@ function UserPanel() {
   const setUserStatus = useChatStore((state) => state.setUserStatus)
   const toggleMic = useChatStore((state) => state.toggleMic)
   const toggleDeafen = useChatStore((state) => state.toggleDeafen)
+  const resetChat = useChatStore((state) => state.resetState)
+  const logout = useAuthStore((state) => state.logout)
 
   const [isStatusMenuOpen, setIsStatusMenuOpen] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
@@ -31,6 +34,11 @@ function UserPanel() {
 
   const micLabel = isMicOff ? 'Ativar microfone' : 'Silenciar microfone'
   const deafenLabel = isDeafened ? 'Reativar áudio' : 'Desativar áudio'
+
+  function handleLogout() {
+    resetChat()
+    void logout()
+  }
 
   return (
     <div className="user-panel" ref={panelRef}>
@@ -85,6 +93,10 @@ function UserPanel() {
           aria-label="Configurações (em breve)"
         >
           <Settings size={18} aria-hidden="true" />
+        </button>
+
+        <button className="icon-button" onClick={handleLogout} title="Sair" aria-label="Sair">
+          <LogOut size={18} aria-hidden="true" />
         </button>
       </div>
 

@@ -280,3 +280,41 @@ export function toggleMic(state: ChatState): ChatState {
 export function toggleDeafen(state: ChatState): ChatState {
   return { ...state, isDeafened: !state.isDeafened }
 }
+
+// Enquanto os dados ainda são de exemplo, o usuário "de mentirinha" vira a pessoa que fez login.
+// Quando o servidor passar a fornecer os dados de verdade, esta função deixa de ser necessária.
+export function identifyCurrentUser(
+  state: ChatState,
+  user: { id: string; username: string }
+): ChatState {
+  const previousId = state.currentUserId
+
+  if (previousId === user.id) {
+    return {
+      ...state,
+      users: state.users.map((item) =>
+        item.id === user.id ? { ...item, name: user.username } : item
+      )
+    }
+  }
+
+  const swap = (id: string) => (id === previousId ? user.id : id)
+
+  return {
+    ...state,
+    currentUserId: user.id,
+    users: state.users.map((item) =>
+      item.id === previousId ? { ...item, id: user.id, name: user.username } : item
+    ),
+    memberships: state.memberships.map((membership) => ({
+      ...membership,
+      userId: swap(membership.userId)
+    })),
+    messages: state.messages.map((message) => ({ ...message, authorId: swap(message.authorId) }))
+  }
+}
+
+// Volta tudo ao estado de exemplo (usado ao sair da conta).
+export function resetState(): ChatState {
+  return createInitialState()
+}

@@ -18,7 +18,7 @@ const auth = createAuthService(createAuthRepository(pool), {
   sessionDays: config.SESSION_DAYS
 })
 
-createApp(auth).listen(config.PORT, config.HOST, () => {
+createApp(auth, { corsOrigins: config.CORS_ORIGINS }).listen(config.PORT, config.HOST, () => {
   console.log(`Servidor do Grifus em http://${config.HOST}:${config.PORT}`)
 
   if (config.REGISTRATION_CODE === undefined) {

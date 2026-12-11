@@ -9,5 +9,10 @@ contextBridge.exposeInMainWorld('api', {
     listSources: (): Promise<ScreenSourceInfo[]> => ipcRenderer.invoke('screen-share:list-sources'),
     selectSource: (sourceId: string): Promise<void> =>
       ipcRenderer.invoke('screen-share:select-source', sourceId)
+  },
+  session: {
+    load: (): Promise<string | null> => ipcRenderer.invoke('session:load'),
+    save: (token: string): Promise<void> => ipcRenderer.invoke('session:save', token),
+    clear: (): Promise<void> => ipcRenderer.invoke('session:clear')
   }
 })
