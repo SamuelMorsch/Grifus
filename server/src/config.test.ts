@@ -20,6 +20,16 @@ describe('loadConfig', () => {
     expect(config.SESSION_DAYS).toBe(7)
   })
 
+  it('separa os endereços permitidos do CORS', () => {
+    expect(loadConfig(baseEnv).CORS_ORIGINS.join('|')).toBe(
+      'http://localhost:5173|http://127.0.0.1:5173'
+    )
+
+    const config = loadConfig({ ...baseEnv, CORS_ORIGINS: ' http://a.com , http://b.com ,, ' })
+
+    expect(config.CORS_ORIGINS.join('|')).toBe('http://a.com|http://b.com')
+  })
+
   it('exige a conexão com o banco', () => {
     expect(() => loadConfig({})).toThrow('DATABASE_URL')
   })

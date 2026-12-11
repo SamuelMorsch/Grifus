@@ -20,6 +20,9 @@ interface ChatActions {
   setUserStatus: (userId: string, status: UserStatus) => void
   toggleMic: () => void
   toggleDeafen: () => void
+
+  identifyCurrentUser: (user: { id: string; username: string }) => void
+  resetState: () => void
 }
 
 export type ChatStore = ChatState & ChatActions
@@ -44,5 +47,8 @@ export const useChatStore = create<ChatStore>()((set) => ({
 
   setUserStatus: (userId, status) => set((state) => chat.setUserStatus(state, userId, status)),
   toggleMic: () => set((state) => chat.toggleMic(state)),
-  toggleDeafen: () => set((state) => chat.toggleDeafen(state))
+  toggleDeafen: () => set((state) => chat.toggleDeafen(state)),
+
+  identifyCurrentUser: (user) => set((state) => chat.identifyCurrentUser(state, user)),
+  resetState: () => set(() => chat.resetState())
 }))

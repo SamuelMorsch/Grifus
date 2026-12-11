@@ -1,7 +1,9 @@
+import cors from 'cors'
 import express from 'express'
 import type { ErrorRequestHandler, RequestHandler } from 'express'
 import { rateLimit } from 'express-rate-limit'
 import { AppError } from './errors'
+import { isOriginAllowed } from './cors'
 import { getAuthenticatedUser, requireAuth } from './auth/middleware'
 import { createAuthRouter } from './auth/routes'
 import type { AuthService } from './auth/service'
@@ -53,10 +55,25 @@ const notFoundHandler: RequestHandler = (_req, _res, next) => {
   next(new AppError(404, 'not_found', 'Rota não encontrada.'))
 }
 
-export function createApp(auth: AuthService) {
+export interface AppOptions {
+  corsOrigins: string[]
+}
+
+export function createApp(auth: AuthService, options: AppOptions) {
   const app = express()
 
   app.disable('x-powered-by')
+
+  // Permite que o aplicativo (que roda em outra "origem") converse com este servidor.
+  app.use(
+    cors({
+      origin: (origin, callback) => callback(null, isOriginAllowed(origin, options.corsOrigins)),
+      methods: ['GET', 'POST', 'OPTIONS'],
+      allowedHeaders: ['Content-Type', 'Authorization'],
+      maxAge: 600
+    })
+  )
+
   app.use(express.json({ limit: '10kb' }))
 
   app.get('/health', (_req, res) => {

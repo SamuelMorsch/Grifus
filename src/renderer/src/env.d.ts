@@ -16,5 +16,10 @@ interface Window {
       listSources: () => Promise<ScreenSourceInfo[]>
       selectSource: (sourceId: string) => Promise<void>
     }
+    session: {
+      load: () => Promise<string | null>
+      save: (token: string) => Promise<void>
+      clear: () => Promise<void>
+    }
   }
 }
